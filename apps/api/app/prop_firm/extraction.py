@@ -34,7 +34,7 @@ RULE_PATTERNS = {
     ),
     "minimum_trading_days": (
         r"minimum\s+(?:trading|profitable)\s+days",
-        r"\d+(?:\s+days?)?",
+        r"\d+(?:\s+days?)?(?![\w.])",
     ),
     "payout_frequency": (
         r"(?:payout|withdrawal)\s+(?:frequency|every)",
@@ -85,7 +85,7 @@ def extract_rule_candidates(content: str) -> list[RuleCandidate]:
             rf"\s*"
             rf"(?:(?:is|of|at)\s+|[:=]\s*)?"
             rf"(?P<value>{value_pattern})"
-            rf"(?![\w.])"
+            rf"(?![\w])"
         )
 
         for match in re.finditer(
