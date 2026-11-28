@@ -12,9 +12,7 @@ WHERE version_number IS NULL;
 
 ALTER TABLE prop_firm_source_documents
     ALTER COLUMN version_number SET NOT NULL,
-    ALTER COLUMN version_number SET DEFAULT 1,
-    ALTER COLUMN is_current SET NOT NULL,
-    ALTER COLUMN is_current SET DEFAULT TRUE;
+    ALTER COLUMN is_current SET NOT NULL;
 
 ALTER TABLE prop_firm_source_documents
     ADD CONSTRAINT prop_firm_source_documents_version_positive
@@ -36,3 +34,5 @@ CREATE INDEX ix_prop_firm_source_supersedes
     ON prop_firm_source_documents(supersedes_document_id);
 
 COMMIT;
+
+

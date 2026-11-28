@@ -1,6 +1,8 @@
-from datetime import datetime
+﻿from datetime import datetime
 from typing import Literal
+
 from pydantic import BaseModel, Field, HttpUrl, field_validator, model_validator
+
 
 class SourceIngestRequest(BaseModel):
     provider_slug: str = Field(min_length=2, max_length=80, pattern=r"^[a-z0-9-]+$")
@@ -23,6 +25,7 @@ class SourceIngestRequest(BaseModel):
             raise ValueError("Source content cannot be blank")
         return value
 
+
 class ProviderResponse(BaseModel):
     slug: str
     name: str
@@ -30,11 +33,14 @@ class ProviderResponse(BaseModel):
     ingestion_mode: str
     automated_crawling_enabled: bool
 
+
 class IngestResponse(BaseModel):
     document_id: str
     provider_slug: str
     source_url: str
     content_sha256: str
+    version_number: int
+    is_current: bool
     character_count: int
     candidate_count: int
     verification_status: str
